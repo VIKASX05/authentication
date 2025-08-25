@@ -1,0 +1,38 @@
+<div style="display:flex; justify-content:center; align-items:center; min-height:100vh; background:linear-gradient(135deg, #6a11cb, #2575fc); font-family:Arial, sans-serif;">
+  <div style="background:white; padding:30px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.15); width:350px;">
+    
+    <h2 style="text-align:center; margin-bottom:20px; color:#333;">Sign Up</h2>
+    
+    <form method="POST" style="display:flex; flex-direction:column; gap:15px;">
+      {% csrf_token %}
+
+      <!-- Non-field errors -->
+      {% if form.non_field_errors %}
+        <div style="color:#e63946; background:#ffe5e9; padding:8px; border-radius:6px; font-size:14px;">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <!-- Fields -->
+      {% for field in form %}
+        <div style="display:flex; flex-direction:column;">
+          <label style="margin-bottom:5px; font-weight:bold; color:#444;">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <span style="color:#e63946; font-size:12px; margin-top:4px;">{{ field.errors|striptags }}</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <!-- Button -->
+      <button type="submit" style="background:#2575fc; color:white; border:none; padding:12px; border-radius:8px; cursor:pointer; font-size:16px; font-weight:bold; transition:0.3s;">
+        Sign Up
+      </button>
+    </form>
+
+    <p style="text-align:center; margin-top:15px; font-size:14px;">
+      Already have an account? 
+      <a href="{% url 'login' %}" style="color:#2575fc; text-decoration:none; font-weight:bold;">Login</a>
+    </p>
+  </div>
+</div>
